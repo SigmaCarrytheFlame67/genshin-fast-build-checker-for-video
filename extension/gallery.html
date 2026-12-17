@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genshin Fast Build Checker for Video • Build gallery</title><link rel="icon" href="icons/prism.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="line shell"><div class="brand"><img src="icons/prism.svg" alt="">Genshin Fast Build Checker for Video</div><span class="subbrand">Build gallery</span>
+<div class="grow"></div><button class="quiet" id="help">How to capture</button><button id="import" class="primary">＋ Open file</button></div></header>
+<main class="shell"><details class="box"><summary>Estimate five-star substat rolls</summary><p>Use a printed count when available. Otherwise enter the total and the contribution from everything except substats, including main stats, weapon, set effects and buffs. For flat and percentage stats, isolate one component first. Use percentage points.</p><div class="line"><select id="affix" aria-label="Substat"></select><input id="sumStat" type="number" step="any" placeholder="Total" aria-label="Total"><input id="baseStat" type="number" step="any" placeholder="Other sources" aria-label="Other sources"><input type="number" min="0" id="shown" placeholder="Printed rolls" aria-label="Printed rolls"></div><p id="estimate" aria-live="polite"></p></details>
+<input type="file" id="file" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<section id="home" hidden>
+<div class="intro"><div class="kicker">GENSHIN IMPACT</div><h1>Keep the build.<br><em>Skip the scrubbing.</em></h1>
+<p>Turn a fast showcase into a gallery of readable frames. Check each weapon and stat at your own pace.</p>
+<div class="heroArt" aria-hidden="true"><div class="ring"></div><div class="ring two"></div><div class="prism"></div><i>✦</i><i>✧</i><i>✦</i></div></div>
+<button class="drop" id="drop"><span class="film">⊞</span><strong>Drop a video or screenshots here</strong><span>or choose a file on this device</span></button>
+<div class="steps"><article><b>01</b><h3>Find the build</h3><p>Start near the character menu. Use the extension icon to capture a playing YouTube or Bilibili tab.</p></article>
+<article><b>02</b><h3>Choose the frames</h3><p>Genshin Fast Build Checker for Video keeps sharp moments from each screen. Star the frames you want to keep together.</p></article>
+<article><b>03</b><h3>Read and export</h3><p>Run English or Chinese text recognition locally. Check the numbers and export a ZIP with images and notes.</p></article></div>
+</section>
+<section id="local" hidden>
+<div class="line"><h2 class="grow" id="fileTitle">Choose a section</h2><button id="closeLocal">Close</button></div>
+<div class="localGrid">
+<video controls playsinline muted id="video"></video>
+<div class="box"><div class="kicker">SCAN RANGE</div><p>Choose up to 120 seconds. Use 4× for a first pass and 1× for brief screens.</p>
+<div class="line"><label>Start (sec)<input id="start" type="number" min="0" step=".1"></label><label>End (sec)<input id="end" type="number" step=".1"></label></div>
+<div class="line"><button class="quiet" id="markStart">Start here</button><button class="quiet" id="markEnd">End here</button></div>
+<select id="mode" aria-label="Detection mode"><option value="balanced">Balanced detection</option><option value="quick">Rapid detection</option></select>
+<div class="line"><select id="tempo" aria-label="Local scan speed" title="Higher speeds can miss brief panels"><option value="1">1×</option><option value="2">2×</option><option value="4">4× preview</option></select><button id="manual">Keep frame</button><button id="scan" class="primary grow">Scan section</button></div>
+</div></div></section>
+<section id="progress" hidden><div class="line"><strong class="grow" id="task"></strong><button id="stop">Stop</button></div><progress id="meter" max="1" value="0"></progress></section>
+<section id="gallery" hidden>
+<div class="line over"><div class="kicker">YOUR CAPTURES</div><div class="grow"></div><select id="sessions" aria-label="Saved scans"></select><button id="remove" class="quiet">Delete scan</button></div>
+<div class="line title"><h1 class="grow" id="heading"></h1><button id="export" class="primary">Export ZIP</button></div>
+<div class="line toolbar"><button id="all" class="selected">All frames</button><button id="stars">☆ Starred</button>
+<select id="filter" aria-label="Page type"><option value="">All pages</option></select><div class="grow"></div>
+<select id="lang" aria-label="Recognition language"><option value="both">中文 + English</option><option value="eng">English</option></select><button id="read">Read text</button>
+</div>
+<p id="note">Click a frame to review it. Text recognition is optional and may misread small digits.</p>
+<div class="cards" id="cards"></div>
+</section>
+<footer class="line"><span>Genshin Fast Build Checker for Video &nbsp; / &nbsp; 0.3</span><div class="grow"></div>Stored on this device · No uploads</footer>
+</main>
+<dialog id="viewer"><div class="line"><button id="prev" aria-label="Previous frame">‹</button><span id="index"></span><button id="next" aria-label="Next frame">›</button><div class="grow"></div><button id="closeView">Close</button></div>
+<div class="split">
+<div><button id="zoom" title="Toggle full resolution"><img id="full" alt="Captured frame"></button><div class="line under"><a id="seek" target="_blank" rel="noreferrer">View source</a><div class="grow"></div><a id="saveImg">Save JPG</a><button id="trash">Delete</button></div></div>
+<aside><div class="line"><b class="grow" id="timestamp"></b><button id="favorite">☆ Star</button></div>
+<label>Character<input id="character" placeholder="Name"></label>
+<label>Page<select id="kind"></select></label>
+<label>Weapon<input id="weapon" placeholder="Name or refinement"></label>
+<label>Artifact set<input id="artifact" placeholder="Set name"></label>
+<details id="rollPanel"><summary>Artifact rolls · shown or estimated</summary><p id="budget"></p><small>For five-star substats enter total, non-substat contribution and/or printed count. Verify OCR totals. Include all buffs and main stats. Isolate flat from percentage bonuses.</small><div id="rollRows"></div></details><label>Stats and notes<textarea id="stats" rows="5" placeholder="Check the screenshot and correct any errors."></textarea></label>
+<small id="caution" hidden></small>
+<details><summary>Raw OCR text</summary><pre id="raw"></pre></details>
+<button id="one">Read this frame</button><small>Changes save automatically. OCR results are suggestions.</small></aside></div>
+</dialog>
+<dialog id="instructions"><h2>Capture a showcase</h2><ol>
+<li>Open a YouTube or Bilibili video. Turn off scrolling comments and captions. Use high resolution and keep the whole player visible.</li>
+<li>Seek just before the builds, then start playback. Use half speed for short panels.</li>
+<li>Click the Genshin Fast Build Checker for Video extension icon and choose <b>Start tab scan</b>. During capture press <b>Alt+Shift+S</b> to keep a frame manually.</li>
+<li>Reopen Genshin Fast Build Checker for Video and choose <b>Stop &amp; review</b>. Capture stops automatically at two minutes or 120 frames.</li>
+<li>Use <b>Read text</b> for visible frames, or open a single frame to review, edit and download it. Star frames to limit the export.</li>
+</ol><p>Only capture material you have permission to use. Protected playback may appear black. Genshin Fast Build Checker for Video also works with local video files and screenshots.</p><button id="got" class="primary">Got it</button></dialog>
+<script src="vendor/fflate.js"></script><script src="vendor/tesseract.min.js"></script><script src="vendor/names.js"></script>
+<script src="core.js"></script><script src="store.js"></script><script src="ocr.js"></script><script src="rolls.js"></script><script src="gallery.js"></script></body></html>

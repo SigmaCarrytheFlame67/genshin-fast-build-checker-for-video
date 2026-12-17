@@ -1,0 +1,20 @@
+Third-party components bundled for offline use
+
+Tesseract.js 6.0.1, Tesseract.js-core (LSTM WebAssembly)
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+Apache License 2.0. See the accompanying license files and minified bundle notices.
+
+Tesseract language data, English and Simplified Chinese
+@tesseract.js-data/eng and @tesseract.js-data/chi_sim 1.0.0, 4.0.0_best_int
+https://github.com/naptha/tessdata
+https://github.com/tesseract-ocr/tessdata_fast
+Tesseract language data is provided under the Apache License 2.0. The data wrappers list the MIT license. No wrapper scripts are included.
+
+fflate 0.8.2, UMD bundle
+https://github.com/101arrowz/fflate
+MIT license, see fflate-LICENSE.txt.
+
+English and Simplified Chinese names extracted from genshin-db 5.2.15
+https://github.com/theBowja/genshin-db
+MIT license, see genshin-db-LICENSE.txt. Game names and trademarks belong to their respective owners.

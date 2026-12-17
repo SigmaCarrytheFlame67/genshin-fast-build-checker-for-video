@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "Genshin Fast Build Checker for Video",
+  "description": "Collect readable build screens from a playing Bilibili or YouTube tab or local video. Review equipment and stats offline.",
+  "version": "0.3.0",
+  "permissions": ["activeTab","tabCapture","scripting","offscreen"],
+  "background": {"service_worker":"background.js"},
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "action": {"default_popup":"popup.html","default_title":"Genshin Fast Build Checker for Video"},
+  "commands":{"keep":{"suggested_key":{"default":"Alt+Shift+S"},"description":"Keep current frame during a scan"}},
+  "content_security_policy":{"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; worker-src 'self'; connect-src 'self' data: blob:"}
+}
